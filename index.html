@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --secondary-teal: #4BC0C8;
+            --accent-orange: #F97316;
+            --brand-red: #EC4899;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6; /* Light grey background */
+        }
+        .header-shadow {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .nav-shadow {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .hero-banner {
+            background-color: #6EE7B7; /* Light teal background inferred from image */
+            min-height: 400px;
+        }
+        .quote-bg {
+            /* Simulating the blue geometric background effect */
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            position: relative;
+            overflow: hidden;
+            background-image: url('./assets/Image/backgrounds/Group\ 982.png');
+        }
+        .quote-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="%234A90E2" opacity="0.1"/><path d="M0,50 L50,0 L100,50 L50,100 Z" fill="%23FFFFFF" opacity="0.05"/></svg>'); */
+            background-size: 200px 200px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        .category-promo-bg {
+            background: linear-gradient(to right, #F0F3F6, #D1D5DB);
+            position: relative;
+            overflow: hidden;
+            background-image: url('./assets/Image/backgrounds/image 98.png' );
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <header class="bg-white header-shadow sticky top-0 z-30">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <div class="text-2xl font-bold text-gray-800">
+              <img src="./assets/Layout/Brand/logo-colored.png" alt="">
+            </div>
+            
+            <div class="flex-1 max-w-2xl mx-4 hidden md:flex rounded-lg border border-gray-300 overflow-hidden">
+                <input type="text" placeholder="Search" class="px-4 py-2 w-full focus:outline-none text-sm">
+                <select class="px-3 py-2 bg-white text-gray-600 text-sm border-l border-gray-300 focus:outline-none">
+                    <option>All category</option>
+                    <!-- <option>Automobiles</option>
+                    <option>Electronics</option> -->
+                </select>
+                <button class="px-5 py-2 text-white font-semibold rounded-r-lg" style="background-color: var(--primary-blue);">
+                    Search
+                </button>
+            </div>
+
+            <!-- Profile Links / Cart -->
+            <nav class="flex items-center space-x-4 text-gray-600 text-sm">
+                <!-- Links (omitted for brevity, assume they exist as in previous version) -->
+                <a href="#" class="flex flex-col items-center hover:text-gray-900 transition-colors hidden sm:flex">
+                    <img src="./assets//Profile.png" alt="">
+              </a>
+                <a href="#" class="flex flex-col items-center hover:text-gray-900 transition-colors hidden lg:flex">
+                   <img src="./assets/Message.png" alt="">
+                </a>
+                <a href="#" class="flex flex-col items-center hover:text-gray-900 transition-colors hidden sm:flex">
+                   <img src="./assets/Orders.png" alt="">
+                </a>
+                <a href="#" class="flex flex-col items-center hover:text-gray-900 transition-colors relative">
+                   <img src="./assets/Cart.png" alt="">
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Primary Navigation -->
+    <nav class="bg-white nav-shadow">
+        <div class="container mx-auto px-4 flex justify-between items-center py-2 text-sm text-gray-700">
+            <!-- Left Links -->
+            <div class="flex items-center space-x-6">
+                <a href="#" class="flex items-center font-bold text-gray-900" >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    All category
+                </a>
+                <a href="#" class="hover:text-gray-900 font-bold transition-colors hidden lg:block">Hot offers</a>
+                <a href="#" class="hover:text-gray-900 font-bold transition-colors hidden lg:block">Gift boxes</a>
+                <a href="#" class="hover:text-gray-900 font-bold transition-colors hidden md:block">Projects</a>
+                <a href="#" class="hover:text-gray-900 font-bold transition-colors hidden lg:block">Menu item</a>
+               
+                <a href="#" class="hover:text-gray-900 font-bold transition-colors hidden sm:block">Help </a>
+                <img src="./assets/Layout/Form/input-group/Icon/control/Vector.png" alt="">
+            </div>
+
+            <!-- Right Indicators -->
+            <div class="flex items-center space-x-6">
+                <div class="flex items-center space-x-2 hidden sm:flex">
+                    <select class="bg-white text-gray-700 text-sm focus:outline-none rounded-md border border-transparent hover:border-gray-300 transition-all cursor-pointer">
+                        <option>English, USD</option>
+                        <option>Español, EUR</option>
+                    </select>
+                    <!-- <select class="bg-white text-gray-700 text-sm focus:outline-none rounded-md border border-transparent hover:border-gray-300 transition-all cursor-pointer"> -->
+                        <span>Ship to </span> <img src="./assets/Layout1/Image/flags/spain.png" alt=""/>
+                        <img src="./assets/Layout/Form/input-group/Icon/control/Vector.png" alt="">
+                      
+                  
+                       
+                    </select>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. Main Content Area (Layout Grid) -->
+    <main class="container mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Sidebar (Categories - hidden on small screens) -->
+            <div class="lg:col-span-3 xl:col-span-2 space-y-2 bg-white p-4 rounded-lg shadow-md hidden lg:block">
+                <h3 class="font-semibold bg-blue-200  mb-2 px-3 text-black rounded-md">Automobiles</h3>
+                <a href="#" class="block px-3 py-2 text-sm text-gray-600 rounded-md hover:bg-gray-100 transition-colors">Clothes and wear</a>
+                <a href="#" class="block px-3 py-2 text-sm text-gray-600 rounded-md hover:bg-gray-100 transition-colors">Home Interiors</a>
+                <a href="#" class="block px-3 py-2 text-sm text-gray-600 rounded-md hover:bg-gray-100 transition-colors">Computer and tech</a>
+                <a href="#" class="block px-3 py-2 text-sm text-gray-600 rounded-md hover:bg-gray-100 transition-colors">Tools, equipments</a>
+                <a href="#" class="block px-3 py-2 text-sm text-gray-600 rounded-md hover:bg-gray-100 transition-colors">Sports and outdoor</a>
+                <a href="#" class="block px-3 py-2 text-sm text-gray-600 rounded-md hover:bg-gray-100 transition-colors">Animal and pets</a>
+                <a href="#" class="block px-3 py-2 text-sm text-gray-600 rounded-md hover:bg-gray-100 transition-colors">Machinery tools</a>
+                <a href="#" class="block px-3 py-2 text-sm text-gray-600 rounded-md hover:bg-gray-100 transition-colors">More category</a>
+            </div>
+
+            <!-- Center Content (Hero Banner) -->
+            <div class="lg:col-span-6 xl:col-span-7">
+                <div class="hero-banner rounded-lg shadow-md flex flex-col justify-center items-start p-10 relative overflow-hidden">
+                    <div class="absolute inset-0 z-0 opacity-80">
+                        <!-- Placeholder Image replicating the background cut-out -->
+                        <img src="./assets/Image/backgrounds/Banner.png" alt="Hero background" class="w-full h-full object-cover">
+                    </div>
+                    <div class="z-10 max-w-lg">
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
+                            Latest trending <br><span class="text-white">Electronic items</span>
+                        </h1>
+                        <button class="bg-white text-gray-900 font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-shadow text-sm">
+                            Learn more
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar (User/CTA - omitted for brevity) -->
+            <div class="lg:col-span-3 xl:col-span-3 space-y-4">
+                
+                <!-- User Greeting Card (omitted for brevity) -->
+                <div class="bg-blue-100 p-4 rounded-lg shadow-md flex items-start space-x-3 w-56 ">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-500 mt-1" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.97 0-6.17-1.78-8-4.5.3-2.73 3.9-4.5 8-4.5s7.7 1.77 8 4.5c-1.83 2.72-5.03 4.5-8 4.5z"/>
+                    </svg>
+                
+                 
+                    <div>
+                          
+                        <p class="text-sm text-gray-700">Hi, user</p>
+                        <p class="text-lg font-semibold text-gray-900">lets get stated</p>
+                        <div class="mt-3 space-y-2">
+                            <button class="w-full text-white font-semibold py-2 rounded-lg text-sm transition-colors" style="background-color: var(--primary-blue);">
+                                Join now
+                            </button>
+                            <button class="w-full bg-white text-gray-700 border border-gray-300 font-semibold py-2 rounded-lg text-sm hover:bg-gray-50 transition-colors color: var(--primary-blue)">
+                                Log in
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orange Promotion Box -->
+                <div class="p-4 rounded-lg text-white text-center shadow-md w-56 h-24" style="background-color: var(--accent-orange);">
+                    <p class="font-bold text-lg leading-tight">Get US $10 off</p>
+                    <p class="text-sm">with a new supplier</p>
+                </div>
+
+                <!-- Teal Promotion Box -->
+                <div class="p-4 rounded-lg text-white text-center shadow-md w-56 h-24" style="background-color: var(--secondary-teal);">
+                    <p class="text-sm font-semibold">Send quotes with supplier preferences</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Deals and Offers Section (omitted for brevity) -->
+        <div class="mt-8">
+           
+             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+
+                 <!-- Countdown Timer (Fixed Card -->
+                <div class="bg-white p-4 rounded-lg shadow-md flex flex-col justify-center">
+                     <h2 class="text-2xl font-bold text-gray-800 mb-4">Deals and offers</h2>
+                    <h3 class="font-semibold text-gray-900 mb-4">Hygiene equipments</h3>
+                    <div id="countdown" class="flex space-x-2 justify-start">
+                 Timer will be rendered here by JS 
+                    </div>
+                </div>
+
+                 <!-- Product Card Templates (omitted for brevity)  -->
+                <div class="bg-white p-4 rounded-lg shadow-md text-center group cursor-pointer hover:shadow-xl transition-all">
+                    <img src="./assets/Image/tech/8.png" alt="Smart Watch" class="w-full h-auto object-contain mb-3 rounded-lg transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/f0f9ff/007bff?text=Smart+Watch'">
+                    <p class="font-medium text-gray-800 mb-1">Smart watches</p>
+                    <span class="text-red-500 font-bold text-sm bg-red-100 px-3 py-0.5 rounded-full">-25%</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center group cursor-pointer hover:shadow-xl transition-all">
+                    <img src="./assets/Image/tech/image 34.png" alt="Laptop" class="w-full h-auto object-contain mb-3 rounded-lg transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/f0f9ff/007bff?text=Laptop'">
+                    <p class="font-medium text-gray-800 mb-1">Laptops</p>
+                    <span class="text-red-500 font-bold text-sm bg-red-100 px-3 py-0.5 rounded-full">-15%</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center group cursor-pointer hover:shadow-xl transition-all">
+                    <img src="./assets/Image/tech/6.png" alt="GoPro Camera" class="w-full h-auto object-contain mb-3 rounded-lg transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/f0f9ff/007bff?text=GoPro'">
+                    <p class="font-medium text-gray-800 mb-1">GoPro cameras</p>
+                    <span class="text-red-500 font-bold text-sm bg-red-100 px-3 py-0.5 rounded-full">-40%</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center group cursor-pointer hover:shadow-xl transition-all">
+                    <img src="./assets/Image/tech/image 29.png" alt="Headphones" class="w-full h-auto object-contain mb-3 rounded-lg transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/f0f9ff/007bff?text=Headphones'">
+                    <p class="font-medium text-gray-800 mb-1">Headphones</p>
+                    <span class="text-red-500 font-bold text-sm bg-red-100 px-3 py-0.5 rounded-full">-25%</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center group cursor-pointer hover:shadow-xl transition-all hidden xl:block">
+                    <img src="./assets/Image/tech/image 23.png" alt="Canon Camera" class="w-full h-auto object-contain mb-3 rounded-lg transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/f0f9ff/007bff?text=Canon+Camera'">
+                    <p class="font-medium text-gray-800 mb-1">Canon camreras</p>
+                    <span class="text-red-500 font-bold text-sm bg-red-100 px-3 py-0.5 rounded-full">-25%</span>
+                </div>
+            </div>  
+
+           
+
+        </div>
+
+        <!-- 5. Home and Outdoor Section (from previous image) -->
+         <div class="mt-8">
+
+             
+             <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-6">
+  <!-- <div class="grid grid-cols-1 md:grid-cols-4  "> -->
+      
+                <div class="bg-white rounded-lg shadow-md p-4 flex flex-col justify-between row-span-2 hidden md:flex" style="background-image: url('./assets/Image/backgrounds/Group 969.png'); background-size: cover; background-position: center;">
+           
+                    
+                    <h3 class="text-xl font-bold text-gray-900 mt-2">Home and outdoor</h3>
+                    <button class="bg-white text-gray-800 font-semibold px-4 py-2 rounded-lg text-xs self-start hover:bg-gray-100 transition-colors">
+                        Source now
+                    </button>
+                </div>
+                
+                <div class="col-span-2 sm:col-span-3 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <p class="font-medium text-gray-800 mb-1">Kitchen mixer</p>
+                            <p class="text-xs text-gray-500">From USD 100</p>
+                        </div>
+                        <img src="./assets/Image/interior/9.png" alt="Kitchen mixer" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Mixer'">
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <p class="font-medium text-gray-800 mb-1">Blenders</p>
+                            <p class="text-xs text-gray-500">From USD 89</p>
+                        </div>
+                        <img src="./assets/Image/interior/8.png" alt="Blenders" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Blender'">
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <p class="font-medium text-gray-800 mb-1">Home appliance</p>
+                            <p class="text-xs text-gray-500">From USD 19</p>
+                        </div>
+                        <img src="./assets/Image/interior/7.png" alt="Home appliance" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Appliance'">
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                        <div>
+                            <p class="font-medium text-gray-800 mb-1">Coffee maker</p>
+                            <p class="text-xs text-gray-500">From USD 10</p>
+                        </div>
+                        <img src="./assets/Image/interior/image 89.png" alt="Coffee maker" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Coffee'">
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between hidden lg:flex">
+                        <div>
+                            <p class="font-medium text-gray-800 mb-1">Small Plant</p>
+                            <p class="text-xs text-gray-500">From USD 5</p>
+                        </div>
+                        <img src="./assets/Image/interior/1.png" alt="Small Plant" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Plant'">
+                    </div>
+                </div>
+            </div>
+            
+        </div> 
+    </div>
+        
+
+        <!-- 6. Consumer Electronics and Gadgets Section (NEW) -->
+        <div class="mt-8">
+            <!-- No title heading here, as the title is embedded in the promo card -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+
+                <!-- Leftmost Category Promo Card (2 rows tall) -->
+                <div class="category-promo-bg  col-span-2 lg:col-span-2 xl:col-span-2 rounded-lg shadow-md p-6 flex flex-col justify-between relative min-h-[200px]">
+                    <div class="z-10 relative">
+            
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Consumer electronics and gadgets</h3>
+                        <button class="bg-white text-gray-800 font-semibold px-4 py-2 rounded-lg text-sm self-start hover:bg-gray-100 transition-colors">
+                            Source now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Grid for Electronics (4 x 2 layout) -->
+                <!-- Row 1 -->
+                <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <p class="font-medium text-gray-800 mb-1">Smart watches</p>
+                        <p class="text-xs text-gray-500">From USD 19</p>
+                    </div>
+                    <img src="./assets/Image/tech/8.png" alt="Smart watches" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Watch'">
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <p class="font-medium text-gray-800 mb-1">Cameras</p>
+                        <p class="text-xs text-gray-500">From USD 89</p>
+                    </div>
+                    <img src="./assets/Image/tech/image 34.png" alt="Cameras" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Camera'">
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <p class="font-medium text-gray-800 mb-1">Headphones</p>
+                        <p class="text-xs text-gray-500">From USD 10</p>
+                    </div>
+                    <img src="./assets/Image/tech/image 86.png" alt="Headphones" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Headphone'">
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <p class="font-medium text-gray-800 mb-1">Smart watches</p>
+                        <p class="text-xs text-gray-500">From USD 19</p>
+                    </div>
+                    <img src="./assets/Image/tech/image 85.png" alt="Electric Kettle" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Kettle'">
+                </div>
+
+                <!-- Row 2 -->
+                <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <p class="font-medium text-gray-800 mb-1">Gaming set</p>
+                        <p class="text-xs text-gray-500">From USD 35</p>
+                    </div>
+                    <img src="./assets/Image/tech/image 29.png" alt="Gaming set" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Gaming'">
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <p class="font-medium text-gray-800 mb-1">Laptops & PC</p>
+                        <p class="text-xs text-gray-500">From USD 340</p>
+                    </div>
+                    <img src="./assets/Image/tech/image 34.png" alt="Laptops & PC" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Laptop'">
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <p class="font-medium text-gray-800 mb-1">Smartphones</p>
+                        <p class="text-xs text-gray-500">From USD 19</p>
+                    </div>
+                    <img src="./assets/Image/tech/image 32.png" alt="Smartphones" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Phone'">
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md text-center cursor-pointer hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <p class="font-medium text-gray-800 mb-1">Electric kattle</p>
+                        <p class="text-xs text-gray-500">From USD 240</p>
+                    </div>
+                    <img src="./assets/Image/tech/image 33.png" alt="Electric kattle" class="w-full h-auto object-contain mt-3 rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F0F3F6/7D858A?text=Kettle'">
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Send Quote to Suppliers CTA Banner (NEW) -->
+        <div class="mt-12 mb-8 p-10 quote-bg rounded-lg shadow-2xl">
+            <!-- <img src="./assets/Image/backgrounds/Group 982.png" alt=""> -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 relative z-10">
+                <!-- <img src="./assets/Image/backgrounds/Group 982.png" alt=""> -->
+                <!-- Left Content -->
+                <div class="text-white">
+                    <h2 class="text-4xl font-extrabold mb-4 leading-tight">
+                        An easy way to send requests to all suppliers
+                    </h2>
+                    <p class="text-sm font-light opacity-80 max-w-md">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.
+                    </p>
+                </div>
+
+                <!-- Right Form -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Send quote to suppliers</h3>
+                    <form class="space-y-4">
+                        <input type="text" placeholder="What item you need?" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        <textarea placeholder="Type more details" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"></textarea>
+                        <div class="flex space-x-4">
+                            <input type="number" placeholder="Quantity"  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm text-black">
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                                <option>Pcs</option>
+                                <option>Units</option>
+                                <option>Boxes</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-32 text-white font-semibold py-3 rounded-lg transition-colors hover:bg-blue-600" style="background-color: var(--primary-blue);">
+                            Send inquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+      <div class="mt-8  p-6 rounded-lg  ">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Recommended items</h2>
+    <!-- Applying custom CSS for 5 columns of exactly 220px on large screens and above -->
+    <style>
+        /* Custom class to force exactly 5 columns of 220px width each, for laptop screen sizes and up (lg) */
+        @media (min-width: 1024px) {
+            .grid-5-x-220 {
+                grid-template-columns: repeat(5, 220px);
+                justify-content: center; /* Center the grid container on the page */
+            }
+        }
+    </style>
+    <!-- Replaced flex-wrap with a responsive grid. Defaulting to 2 columns on mobile. -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 grid-5-x-220">
+
+        <!-- Product 1: T-shirt -->
+        <!-- Fixed height is kept. Width is now controlled by the grid-template-columns. -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+            <img src="./assets/Layout/alibaba/Image/cloth/Bitmap.png" alt="T-shirts with multiple colors" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/e0f2ff/003c73?text=Blue+T-Shirt'">
+            <p class="font-bold text-gray-900 mb-1">$10.30</p>
+            <p class="text-xs text-gray-600 leading-snug">T-shirts with multiple colors, for men</p>
+        </div>
+
+        <!-- Product 2: Jacket with badges -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+           
+            <img src="./assets/Layout/alibaba/Image/cloth/2 1.png" alt="Jeans shorts for men blue color" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/d79a55/000?text=Brown+Jacket'">
+            <p class="font-bold text-gray-900 mb-1">$10.30</p>
+            <p class="text-xs text-gray-600 leading-snug">Jeans shorts for men blue color</p>
+        </div>
+
+        <!-- Product 3: Suit Jacket -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+            <img src="./assets/Layout/alibaba/Image/cloth/image 30.png" alt="Brown winter coat medium size" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/e0f7fa/005e83?text=Blue+Coat'">
+            <p class="font-bold text-gray-900 mb-1">$12.50</p>
+            <p class="text-xs text-gray-600 leading-snug">Brown winter coat medium size</p>
+        </div>
+
+        <!-- Product 4: Wallet -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+            <img src="./assets/Layout/alibaba/Image/cloth/image 24.png" alt="Jeans bag for travel for men" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/4f6d89/fff?text=Blue+Wallet'">
+            <p class="font-bold text-gray-900 mb-1">$34.00</p>
+            <p class="text-xs text-gray-600 leading-snug">Jeans bag for travel for men</p>
+        </div>
+
+        <!-- Product 5: Backpack -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+            <img src="/assets/Layout/alibaba/Image/cloth/image 26.png" alt="Leather wallet" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/90bfe0/fff?text=Backpack'">
+            <p class="font-bold text-gray-900 mb-1">$99.00</p>
+            <p class="text-xs text-gray-600 leading-snug">Leather wallet</p>
+        </div>
+
+        <!-- Product 6: Denim Shorts (to start the second row on wider screens) -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+            <img src="/assets/Layout/alibaba/Image/cloth/Bitmap (2).png" alt="Canon camera black, 100x zoom" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/3b597a/fff?text=Denim+Shorts'">
+            <p class="font-bold text-gray-900 mb-1">$9.99</p>
+            <p class="text-xs text-gray-600 leading-snug">Canon camera black, 100x zoom</p>
+        </div>
+
+        <!-- Product 7: Headphones with mic -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+            <img src="./assets/Layout/alibaba/Image/tech/image 86.png" alt="Headset for gaming with mic" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/f7f7f7/333?text=Gaming+Headset'">
+            <p class="font-bold text-gray-900 mb-1">$8.99</p>
+            <p class="text-xs text-gray-600 leading-snug">Headset for gaming with mic</p>
+        </div>
+
+        <!-- Product 8: Small Backpack -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+            <img src="/assets/Layout/alibaba/Image/cloth/image 26.png" alt="Smartwatch silver color modern" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/b0c4de/fff?text=Small+Bag'">
+            <p class="font-bold text-gray-900 mb-1">$10.30</p>
+            <p class="text-xs text-gray-600 leading-snug">Smartwatch silver color modern</p>
+        </div>
+
+        <!-- Product 9: Clay Pot -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+            <img src="./assets/Layout/alibaba/Image/interior/image 90.png" alt="Blue wallet for men leather metarfial" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/a0522d/fff?text=Clay+Pot'">
+            <p class="font-bold text-gray-900 mb-1">$10.30</p>
+            <p class="text-xs text-gray-600 leading-snug">Blue wallet for men leather metarfial</p>
+        </div>
+
+        <!-- Product 10: Electric Kettle -->
+        <div class="h-[310px] flex flex-col group cursor-pointer hover:shadow-lg transition-all border border-gray-200 rounded-lg p-3 relative">
+            <img src="./assets/Layout/alibaba/Image/tech/image 85.png" alt="Jeans bag for travel for men" class="w-full h-auto object-contain mb-3 rounded-md transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/150x150/333333/fff?text=Electric+Kettle'">
+            <p class="font-bold text-gray-900 mb-1">$80.95</p>
+            <p class="text-xs text-gray-600 leading-snug">Jeans bag for travel for men</p>
+        </div>
+    </div>
+</div>
+
+<!-- 9. Our Extra Services Section  -->
+        <section class="mt-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Our extra services</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                
+                <div class="service-card bg-white p-4 rounded-lg shadow-md relative overflow-hidden group cursor-pointer">
+                    <img src="./assets/Image/backgrounds/Mask group.png" alt="Industry Hubs" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/400x200/B0C4DE/333333?text=Industry+Hubs'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <div class="relative z-10 text-white pt-24">
+                        <h3 class="text-lg font-semibold mb-1">Source from Industry Hubs</h3>
+                         <img src="./assets/search.png" alt="" style="left: 100px;">
+
+                    </div>
+                   
+                </div>
+
+                <!-- Service Card 2: Customize Your Products -->
+                <div class="service-card bg-white p-4 rounded-lg shadow-md relative overflow-hidden group cursor-pointer">
+                    <img src="./assets/Image/backgrounds/Mask group (1).png" alt="Custom Products" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/400x200/F0F8FF/333333?text=Custom+Products'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <div class="relative z-10 text-white pt-24">
+                        <h3 class="text-lg font-semibold mb-1">Customize Your Products</h3>
+                        <p class="text-sm">shopname.ae</p>
+                    </div>
+                    
+                </div>
+
+                <!-- Service Card 3: Fast, reliable shipping -->
+                <div class="service-card bg-white p-4 rounded-lg shadow-md relative overflow-hidden group cursor-pointer">
+                    <img src="./assets/Image/backgrounds/image 106.png" alt="Shipping Plane" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/400x200/ADD8E6/333333?text=Shipping+Plane'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <div class="relative z-10 text-white pt-24">
+                        <h3 class="text-lg font-semibold mb-1">Fast, reliable shipping</h3>
+                        <p class="text-sm">by ocean or air</p>
+                    </div>
+                   
+                </div>
+
+               
+                <div class="service-card bg-white p-4 rounded-lg shadow-md relative overflow-hidden group cursor-pointer">
+                    <img src="./assets/Image/backgrounds/image 107.png" alt="Monitoring Worker" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.onerror=null; this.src='https://placehold.co/400x200/E6E6FA/333333?text=Monitoring+Worker'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <div class="relative z-10 text-white pt-24">
+                        <h3 class="text-lg font-semibold mb-1">Product monitoring</h3>
+                        <p class="text-sm">and inspection</p>
+                    </div>
+                    <div class="service-card-icon">
+                        <i class="fas fa-globe-asia text-gray-700"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+     
+<!-- Suppliers by Region Section -->
+<section class="max-w-8xl mx-auto mt-8 px-4 sm:px-6 lg:px-8 py-8 md:py-12 bg-grey-700 rounded-lg shadow-xl">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Suppliers by region</h2>
+    
+    <!-- Grid container for 5 columns on desktop/larger screens -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-4 gap-x-6">
+          <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b lg:border-r border-gray-100">
+                    <img src="./assets/Layout1/Image/flags/AE@2x.png" alt="Denmark flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">Arabic Emirates</p>
+                        <p class="text-xs text-gray-500">shopname.ae</p>
+                    </div>
+                </a>
+
+        <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b lg:border-r border-gray-100">
+                    <img src="./assets/Layout1/Image/flags/icon.png" alt="Australia flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">Australia</p>
+                        <p class="text-xs text-gray-500">shopname.ae</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b lg:border-r border-gray-100">
+                    <img src="./assets/Layout1/Image/flags/US@2x.png" alt="US flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">United States</p>
+                        <p class="text-xs text-gray-500">shopname.ae</p>
+                    </div>
+                </a>
+            
+                <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b lg:border-r border-gray-100">
+                    <img src="./assets/Layout1/Image/flags/RU@2x.png" alt="Russia flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">Russia</p>
+                        <p class="text-xs text-gray-500">shopname.ru</p>
+                    </div>
+                </a>
+              
+                <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b lg:border-r border-gray-100">
+                    <img src="./assets/Layout1/Image/flags/IT@2x.png" alt="Italy flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">Italy</p>
+                        <p class="text-xs text-gray-500">shopname.it</p>
+                    </div>
+                </a>
+              
+                <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b-0 border-gray-100">
+                    <img src="./assets/Layout1/Image/flags/DK@2x.png" alt="Great Briain flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">Great Britain</p>
+                        <p class="text-xs text-gray-500">shopname.co.uk</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b-0 border-r border-gray-100 sm:border-b-0">
+                    <img src="./assets/Layout1/Image/flags/FR@2x.png" alt="France flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">France</p>
+                        <p class="text-xs text-gray-500">shopname.com.fr</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b-0 border-r border-gray-100">
+                    <img src="./assets/Layout1/Image/flags/AE@2x.png" alt="Arabic Emirates flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">Arabic Emirates</p>
+                        <p class="text-xs text-gray-500">shopname.ae</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b-0 border-r border-gray-100">
+                    <img src="./assets/Layout1/Image/flags/CN@2x.png" alt="China flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">China</p>
+                        <p class="text-xs text-gray-500">shopname.ae</p>
+                    </div>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-3 text-sm text-gray-700 border-b-0 border-r border-gray-100">
+                    <img src="./assets/Layout1/Image/flags/GB@2x.png" alt="China flag" class="rounded shadow">
+                    <div>
+                        <p class="font-medium">Great Berlin</p>
+                        <p class="text-xs text-gray-500">shopname.ae</p>
+                    </div>
+                </a>
+
+    </div>
+</section>
+
+ <!-- 11. Subscribe Section (NEWLY ADDED) -->
+        <section class="mt-8 py-10 bg-grey rounded-lg shadow-md text-center">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Subscribe on our newsletter</h2>
+            <p class="text-gray-500 mb-6 text-sm">Get daily news on upcoming offers from many suppliers all over the world</p>
+            <div class="flex justify-center">
+                <div class="flex max-w-sm w-full border border-gray-300 rounded-lg overflow-hidden">
+                    
+                     <img src="./assets/email.png" alt="" >
+                    <input type="email" placeholder="Email" class="flex-1 px-2 py-2 focus:outline-none text-sm" aria-label="Email subscription">
+                    <button class="text-white font-semibold px-4 py-2 text-sm transition-colors" style="background-color: var(--primary-blue);">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </section>
+
+ <footer class="bg-white border-t border-gray-200 mt-12 pt-8 pb-4">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-8">
+               
+                <div class="col-span-2 md:col-span-2">
+                    <div class="text-2xl font-bold text-gray-800 mb-4">
+                         <img src="./assets/Layout/Brand/logo-colored.png" alt="">
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Best information about the company goes here but now lorem ipsum is</p>
+                    <div class="flex space-x-3 text-gray-500">
+                        <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"><img src="./assets/facebook3.png" alt=""></a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"><img src="./assets/twitter3.png" alt=""></a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"><img src="./assets/linkedin3.png" alt=""></a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"><img src="./assets/instagram3.png" alt=""></a>
+                        <a href="#" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 transition-colors"><img src="./assets/youtube3.png" alt=""></a>
+                    </div>
+                </div>
+
+          
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-3">About</h4>
+                    <nav class="space-y-2 text-sm text-gray-600">
+                        <a href="#" class="block hover:text-gray-900">About Us</a>
+                        <a href="#" class="block hover:text-gray-900">Find store</a>
+                        <a href="#" class="block hover:text-gray-900">Categories</a>
+                        <a href="#" class="block hover:text-gray-900">Blogs</a>
+                    </nav>
+                </div>
+
+              
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-3">Partnership</h4>
+                    <nav class="space-y-2 text-sm text-gray-600">
+                        <a href="#" class="block hover:text-gray-900">About Us</a>
+                        <a href="#" class="block hover:text-gray-900">Find store</a>
+                        <a href="#" class="block hover:text-gray-900">Categories</a>
+                        <a href="#" class="block hover:text-gray-900">Blogs</a>
+                    </nav>
+                </div>
+
+              
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-3">Information</h4>
+                    <nav class="space-y-2 text-sm text-gray-600">
+                        <a href="#" class="block hover:text-gray-900">Help Center</a>
+                        <a href="#" class="block hover:text-gray-900">Money Refund</a>
+                        <a href="#" class="block hover:text-gray-900">Shipping</a>
+                        <a href="#" class="block hover:text-gray-900">Contact us</a>
+                    </nav>
+                </div>
+
+               
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-3">For users</h4>
+                    <nav class="space-y-2 text-sm text-gray-600">
+                        <a href="#" class="block hover:text-gray-900">Login</a>
+                        <a href="#" class="block hover:text-gray-900">Register</a>
+                        <a href="#" class="block hover:text-gray-900">Settings</a>
+                        <a href="#" class="block hover:text-gray-900">My Orders</a>
+                    </nav>
+                </div>
+
+              
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-3">Get app</h4>
+                    <div class="space-y-3">
+                        <a href="#" class="block">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store" class="h-10 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/120x40/000/fff?text=App+Store'">
+                        </a>
+                        <a href="#" class="block">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" class="h-10 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/120x40/000/fff?text=Google+Play'">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer> 
+
+
+
+    </main>
+
+    <script>
+        // --- Countdown Timer Logic (JavaScript) ---
+        function updateCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            if (!countdownEl) return;
+
+            // Set the date we're counting down to (e.g., 4 days, 13 hours, 34 minutes, 56 seconds from now)
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 4);
+            targetDate.setHours(targetDate.getHours() + 13);
+            targetDate.setMinutes(targetDate.getMinutes() + 34);
+            targetDate.setSeconds(targetDate.getSeconds() + 56);
+
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (distance < 0) {
+                clearInterval(interval);
+                countdownEl.innerHTML = "<span class='text-red-500 font-bold'>EXPIRED</span>";
+                return;
+            }
+
+            const formatTime = (value, unit) => `
+                <div class="flex flex-col items-center">
+                    <span class="text-lg font-bold text-white bg-gray-800 px-3 py-1 rounded-lg">${String(value).padStart(2, '0')}</span>
+                    <span class="text-xs text-gray-500 mt-1">${unit}</span>
+                </div>
+            `;
+
+            countdownEl.innerHTML =
+                formatTime(days, 'Days') +
+                formatTime(hours, 'Hour') +
+                formatTime(minutes, 'Min') +
+                formatTime(seconds, 'Sec');
+        }
+
+        // Run the function immediately and then every second
+        updateCountdown();
+        const interval = setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
